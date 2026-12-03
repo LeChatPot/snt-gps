@@ -588,8 +588,8 @@ $('btnPrev').onclick=()=>{ if(S.q>0){ S.q--; save(); renderNav(); renderQ(); win
 $('btnNextQ').onclick=()=>{ if(S.q<17){ S.q++; save(); renderNav(); renderQ(); window.scrollTo(0,0);} };
 $('btnSubmit').onclick=()=>{
   const b=$('btnSubmit'), sj=sujet(), miss=sj.questions.filter((Q,i)=>!answered(i)).length;
-  if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='Confirmer&nbsp;: rendre ma copie';
-    $('submitHelp').textContent = miss ? 'Attention&nbsp;: '+miss+' question'+(miss>1?'s':'')+' sans réponse valide. Une fois la copie rendue, tu ne pourras plus rien modifier.' : 'Une fois la copie rendue, tu ne pourras plus rien modifier.';
+  if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='Confirmer\u00a0: rendre ma copie';
+    $('submitHelp').textContent = miss ? 'Attention\u00a0: '+miss+' question'+(miss>1?'s':'')+' sans réponse valide. Une fois la copie rendue, tu ne pourras plus rien modifier.' : 'Une fois la copie rendue, tu ne pourras plus rien modifier.';
     setTimeout(()=>{ if(b.dataset.armed){ delete b.dataset.armed; b.textContent='Rendre ma copie'; $('submitHelp').textContent=''; } },6000); return; }
   finish();
 };
@@ -600,7 +600,7 @@ function finish(){
 function endScreen(){
   show('scr-end'); owlTo('owlEnd');
   $('eName').textContent=S.prenom+' '+S.nom;
-  $('eInfo').textContent='Sujet n°&nbsp;'+S.sujet+' · copie rendue à&nbsp;'+new Date(S.end).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  $('eInfo').textContent='Sujet n°\u00a0'+S.sujet+' · copie rendue à\u00a0'+new Date(S.end).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
   $('eCode').textContent=S.code;
 }
 function askReset(){
