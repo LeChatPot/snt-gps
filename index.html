@@ -198,6 +198,8 @@ td{border-bottom:1px solid var(--line);padding:6px 10px;vertical-align:top}
 .tool{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}
 .tool label{font-size:15px;display:flex;flex-direction:column;gap:2px}
 .tool select,.tool input[type=text]{font:inherit;font-size:17px;padding:4px 6px;background:#fffaf0;border:1px solid var(--brown);max-width:150px}
+#pw{font:inherit;font-size:21px;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:4px 2px;width:100%;outline:none;letter-spacing:2px}
+#pw:focus{border-bottom-color:var(--red);background:rgba(255,255,255,.25)}
 .tool .btn{font-size:16px;padding:7px 14px}
 .fmap{background:#e8dcc0;border:1px solid var(--line);position:relative;user-select:none}
 .fmap svg{display:block;width:100%;height:auto;cursor:crosshair}
@@ -605,7 +607,7 @@ function endScreen(){
 }
 function askReset(){
   const w=document.createElement('div'); w.className='modal';
-  w.innerHTML='<div class="note"><h3>Réinitialiser ce poste</h3><p style="margin:0 0 8px;font-size:16px">Réservé au professeur, après avoir noté le code de l\'élève précédent.</p><input type="text" id="pw" autocomplete="off" placeholder="Code professeur"><p style="display:flex;gap:10px;margin:14px 0 0"><button class="btn" id="pwOk">Effacer la copie</button><button class="btn ghost" id="pwNo">Annuler</button></p><div id="pwMsg"></div></div>';
+  w.innerHTML='<div class="note"><h3>Réinitialiser ce poste</h3><p style="margin:0 0 8px;font-size:16px">Réservé au professeur, après avoir noté le code de l\'élève précédent.</p><input type="password" id="pw" autocomplete="off" placeholder="Code professeur"><p style="display:flex;gap:10px;margin:14px 0 0"><button class="btn" id="pwOk">Effacer la copie</button><button class="btn ghost" id="pwNo">Annuler</button></p><div id="pwMsg"></div></div>';
   document.body.appendChild(w); $('pw').focus();
   const go=()=>{ if(fnv('PROF|'+normName($('pw').value))===H_PROF){ w.remove(); clearInterval(timer); S=null; try{ localStorage.removeItem(STORE); }catch(e){} ['nom','prenom','sess'].forEach(id=>$(id).value=''); checkStart(); show('scr-home'); } else $('pwMsg').innerHTML='<div class="warn">Code incorrect.</div>'; };
   $('pwOk').onclick=go; $('pw').onkeydown=e=>{ if(e.key==='Enter') go(); }; $('pwNo').onclick=()=>w.remove();
